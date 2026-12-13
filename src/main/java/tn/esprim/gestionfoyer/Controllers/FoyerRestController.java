@@ -38,4 +38,12 @@ public class FoyerRestController {
     public Foyer modifyFoyer(@RequestBody Foyer f) {
         return foyerService.modifyFoyer(f);
     }
+
+    @PostMapping("/add-foyer-to-universite/{idUniversite}")
+    public Foyer ajouterFoyerEtAffecterUniversite(
+            @RequestBody Foyer foyer,
+            @PathVariable("idUniversite") Long idUniversite) {
+        return foyerService.ajouterFoyerEtAffecterUniversite(foyer,idUniversite);
+    }
+
 }

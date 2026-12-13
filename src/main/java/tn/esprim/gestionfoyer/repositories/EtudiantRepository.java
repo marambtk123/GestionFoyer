@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.function.Function;
 
 @Repository
-
 public interface EtudiantRepository extends JpaRepository<Etudiant,Long> {
     Etudiant findByCin(long cin);
     List<Etudiant> findByNomEtAndPrenomEt(String nomEt, String prenomEt);

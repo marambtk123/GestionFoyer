@@ -1,5 +1,6 @@
 package tn.esprim.gestionfoyer.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -23,6 +24,7 @@ public class Chambre implements Serializable {
     @Enumerated (EnumType.STRING)
 
     private TypeChambre typeC;
+    @JsonIgnore
     @ManyToOne
     private Bloc bloc;
     @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)

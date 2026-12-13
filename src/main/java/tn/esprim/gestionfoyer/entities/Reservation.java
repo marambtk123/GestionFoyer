@@ -14,10 +14,9 @@ import java.util.List;
 public class Reservation {
     @Id
     private String idReservation;
-
-    @JsonFormat(pattern = "yyyy-MM-dd")
+    @Temporal(TemporalType.DATE)
+    @JsonFormat(pattern = "yyyy-MM-dd", timezone = "Africa/Tunis")
     private Date anneeUniversitaire;
-
     private boolean estValide;
     @ManyToMany(cascade = CascadeType.ALL)
     private List<Etudiant> etudiants;

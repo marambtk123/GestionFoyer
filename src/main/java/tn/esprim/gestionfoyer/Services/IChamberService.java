@@ -1,5 +1,6 @@
 package tn.esprim.gestionfoyer.Services;
 import tn.esprim.gestionfoyer.entities.Chambre;
+import tn.esprim.gestionfoyer.entities.TypeChambre;
 
 
 import java.util.List;
@@ -16,4 +17,9 @@ public interface IChamberService  {
     public void removechambre(long chambreId);
 
     public Chambre modifyChambre(Chambre chambre);
+
+    List<Chambre> getChambresParNomUniversite(String nomUniversite);
+    // Service 4
+    List<Chambre> getChambresNonReserveParNomUniversiteEtTypeChambre(
+            String nomUniversite, TypeChambre type);
 }

@@ -1,8 +1,12 @@
 package tn.esprim.gestionfoyer.Controllers;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprim.gestionfoyer.Services.IEtudiantService;
+import tn.esprim.gestionfoyer.dto.EtudiantRequestDto;
+import tn.esprim.gestionfoyer.dto.EtudiantResponseDto;
 import tn.esprim.gestionfoyer.entities.Etudiant;
 
 import java.util.List;
@@ -20,14 +24,19 @@ public class EtudiantRestController {
     }
 
     @GetMapping("/retrieve-etudiant/{etudiant-id}")
-    public Etudiant retrieveEtudiant(@PathVariable("etudiant-id") Long etudiantId) {
+    public EtudiantResponseDto retrieveEtudiant(@PathVariable("etudiant-id") Long
+                                                        etudiantId) {
         return etudiantService.retrieveEtudiant(etudiantId);
     }
-
     @PostMapping("/add-etudiant")
-    public Etudiant addEtudiant(@RequestBody Etudiant e) {
-        return etudiantService.addEtudiant(e);
+    @ResponseStatus(HttpStatus.CREATED)
+    public EtudiantResponseDto addEtudiant(@Valid @RequestBody EtudiantRequestDto
+                                                   dto) {
+        return etudiantService.addEtudiant(dto);
     }
+
+
+
 
     @DeleteMapping("/remove-etudiant/{etudiant-id}")
     public void removeEtudiant(@PathVariable("etudiant-id") Long etudiantId) {
